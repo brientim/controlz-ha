@@ -58,7 +58,9 @@ test("classifies entities into ControlZ tile kinds", () => {
   assert.equal(kindOf("binary_sensor.office_window"), KIND.SECURITY);
   assert.equal(kindOf("binary_sensor.smoke_kitchen"), KIND.SECURITY);
   assert.equal(kindOf("binary_sensor.lounge_motion"), KIND.MOTION);
+  assert.equal(kindOf("binary_sensor.lounge_occupancy"), KIND.MOTION);
   assert.equal(kindOf("sensor.kitchen_humidity"), KIND.SENSOR);
+  assert.equal(kindOf("sensor.office_motion_illuminance"), KIND.SENSOR);
   assert.equal(kindOf("scene.office_focus"), KIND.SCENE);
   assert.equal(kindOf("media_player.lounge_tv"), KIND.MEDIA);
 });
@@ -444,7 +446,9 @@ test("house pages: devices with no room, sensors by type", () => {
   assert.deepEqual(looseItems(hass, [KIND.LIGHT]).map((i) => i.entity_id), ["light.unassigned"]);
   assert.deepEqual(looseItems(hass, [KIND.LIGHT], new Set(["light.unassigned"])), []);
   const sensors = ["office", "kitchen", "living_room"].flatMap((a) => entitiesForArea(hass, a)).filter((i) => i.kind === KIND.SENSOR || i.kind === KIND.MOTION);
-  assert.deepEqual(sensorTypeGroups(hass, sensors).map((g) => [g.id, g.items.length]), [["motion", 2], ["temperature", 1], ["humidity", 1]]);
+  assert.deepEqual(sensorTypeGroups(hass, sensors).map((g) => [g.id, g.items.length]), [
+    ["motion", 3], ["temperature", 1], ["humidity", 1], ["illuminance", 1],
+  ]);
 });
 
 test("room status chips: motion, open doors and windows, thermostats", () => {

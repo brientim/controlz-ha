@@ -146,7 +146,7 @@ Like ControlZ's system rooms, the dashboard adds a page for each of these when H
 - **Window Coverings**: every covering by room, how many are open, and **Open all**, **Stop all** and **Close all** (open and close ask first).
 - **Cameras**: every camera by room.
 - **Sensors**: **By room**, **By type** (Motion, Temperature, Humidity, Light level, Air quality, Power, Pressure; ControlZ Sensor Report) or **Batteries & offline** (every battery level, lowest first, and offline devices).
-- **Weather**: current conditions (feels like, humidity, wind, pressure, UV), the next 24 hours, the next 7 days with a temperature range bar, and the sun (up or down, sunrise, sunset, dawn and dusk) from `sun.sun`. It uses the first weather entity, or `weather_entity`. Forecasts stay live while the page is open.
+- **Weather**: current conditions (feels like, humidity, wind, pressure, UV), the next 24 hours, the next 7 days with a temperature range bar, and the sun (up or down, sunrise, sunset, dawn and dusk) from `sun.sun`. Install weather in Home Assistant (Met.no, Open-Meteo, AccuWeather, …), then it uses the first `weather.*` entity, or set `weather_entity` to pick one. Forecasts stay live while the page is open. ControlZ HA does not call Open-Meteo itself — see [Hue / weather parity](docs/HUE_WEATHER_PARITY.md).
 
 With the sidebar they sit under Favorites and Automations.
 
@@ -340,6 +340,11 @@ tile_size: thin
 - Presets are Home Assistant scripts, read and saved by their object id (`script.bedtime` → `bedtime`). A script whose entity id was renamed away from its key, or one in YAML files, opens Home Assistant's editor.
 - Saved phrases, the lock button, accent and corners are kept per device (like the rest of the View menu), not per user.
 - Tested on Home Assistant 2026.10.
+
+## Docs
+
+- [Hue / weather parity](docs/HUE_WEATHER_PARITY.md) — multi-Hue and Open-Meteo via Home Assistant entities (not CLIP / not a first-party weather API)
+- [Runbook](docs/runbooks/ControlZHA_RUNBOOK.md)
 
 ## Development
 

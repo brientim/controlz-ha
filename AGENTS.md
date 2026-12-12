@@ -2,6 +2,8 @@
 
 ControlZ-style Rooms and Tiles for Home Assistant (Lovelace custom cards + `custom:controlz-rooms` dashboard strategy). Plain `HTMLElement` + shadow DOM, bundled with esbuild into `dist/controlz-ha.js`. No Lit and no Home Assistant frontend imports.
 
+- Hue multi-bridge, CLIP trust/SSE, and Open-Meteo are **not** implemented here — they live in HA integrations (or ControlZ / ControlZHub / ControlZAndroid). See [`docs/HUE_WEATHER_PARITY.md`](docs/HUE_WEATHER_PARITY.md).
+
 - `npm test`: unit tests for `src/model.js` (pure: area resolution, entity → tile kind, room badges, security view). Keep logic there, not in elements.
 - `npm run build` then `npm run serve`, then open `http://127.0.0.1:8765/dev/harness.html` to check visually against the mock `hass` (`dev/fixture.js`; `dev/mock-hass.js` also fakes the automation config API, user data and entity registry updates per browser session, `?fresh=1` resets). `?open=<sheet>` opens a sheet, `?admin=0` is a non-admin user, `window.__errors` collects uncaught errors. Use headless Chrome for full-width screenshots (`dev/screenshots/`); it will not lay out narrower than 500 px, so check phones with device emulation.
 - Deploy to the lab install: `python3 scripts/deploy.py` (see README for env vars). Never commit tokens, LAN addresses or screenshots of a live Home Assistant — this repo is public.

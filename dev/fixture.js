@@ -61,6 +61,9 @@ export function makeFixture() {
     "sensor.office_motion_temperature": {
       state: "22.43", attributes: { friendly_name: "Office Temperature", device_class: "temperature", unit_of_measurement: "°C" },
     },
+    "sensor.office_motion_illuminance": {
+      state: "320", attributes: { friendly_name: "Office Light Level", device_class: "illuminance", unit_of_measurement: "lx" },
+    },
     "sensor.office_motion_battery": {
       state: "88", attributes: { friendly_name: "Office Motion Battery", device_class: "battery", unit_of_measurement: "%" },
     },
@@ -95,6 +98,9 @@ export function makeFixture() {
     "cover.lounge_right_roller_blind": cover("Lounge Right Roller Blind", 0),
     "binary_sensor.lounge_motion": {
       state: "on", last_changed: ago(0.2), attributes: { friendly_name: "Lounge Motion Sensor", device_class: "motion" },
+    },
+    "binary_sensor.lounge_occupancy": {
+      state: "off", last_changed: ago(12), attributes: { friendly_name: "Lounge Occupancy", device_class: "occupancy" },
     },
     "sensor.lounge_motion_temperature": {
       state: "21.0", attributes: { friendly_name: "Lounge Temperature", device_class: "temperature", unit_of_measurement: "°C" },
@@ -206,6 +212,7 @@ export function makeFixture() {
     "cover.office_roller_blind": e("office"),
     "binary_sensor.office_motion": onDevice("dev_office_motion"),
     "sensor.office_motion_temperature": onDevice("dev_office_motion"),
+    "sensor.office_motion_illuminance": onDevice("dev_office_motion"),
     "sensor.office_motion_battery": onDevice("dev_office_motion", { entity_category: "diagnostic" }),
     "binary_sensor.office_window": e("office"),
     "scene.office_focus": e("office"),
@@ -227,6 +234,7 @@ export function makeFixture() {
     "cover.lounge_left_roller_blind": e("living_room"),
     "cover.lounge_right_roller_blind": e("living_room"),
     "binary_sensor.lounge_motion": onDevice("dev_lounge_motion"),
+    "binary_sensor.lounge_occupancy": onDevice("dev_lounge_motion"),
     "sensor.lounge_motion_temperature": onDevice("dev_lounge_motion", { hidden: true }),
     "script.evening_wind_down": e("living_room"),
     "media_player.lounge_tv": e("living_room"),

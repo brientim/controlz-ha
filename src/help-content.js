@@ -109,7 +109,7 @@ export const HELP_SECTIONS = [
   {
     id: "house",
     title: "House pages and weather",
-    text: "Window Coverings, Cameras, Sensors and Weather each have a page for the whole house. Coverings can open, stop or close them all; Sensors shows them by room, by type or by battery; Weather shows now, the next 24 hours, 7 days and the sun.",
+    text: "Window Coverings, Cameras, Sensors and Weather each have a page for the whole house. Coverings can open, stop or close them all; Sensors shows them by room, by type (including Light level) or by battery; Weather shows now, the next 24 hours, 7 days and the sun from a Home Assistant weather entity (Met.no, Open-Meteo and similar — set weather_entity if you have more than one).",
     image: "weather.png",
     anchor: "house-pages-coverings-cameras-sensors-and-weather",
   },
