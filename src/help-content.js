@@ -19,12 +19,11 @@ export const helpLinks = (version) => [
 ];
 
 export const WHATS_NEW = {
-  version: "0.9.0",
+  version: "0.9.1",
   items: [
-    "Dashtop: the home at a glance — greeting and status chips, clock and weather, today's calendar, a to-do list, the week and your own tiles, over a live sky.",
-    "Dashtop is yours: ✎ Customize picks the sections, calendars, to-do lists and tiles for your Home Assistant user.",
-    "Needs Attention: devices not responding, batteries low, orphaned entities and devices in no room, grouped by fault, with Ignore for admins.",
-    "Set the low-battery level on Needs Attention (this device, or for everyone); the maintenance chip and Sensors use it too.",
+    "Sensors: illuminance and occupancy entities classify and group on room pages with the other environmental sensors.",
+    "Hue multi-bridge, CLIP trust and Open-Meteo stay in Home Assistant integrations — ControlZ HA presents those entities; see the Hue / weather parity guide.",
+    "Help and README note that Weather uses Home Assistant weather integrations (not a built-in Open-Meteo client).",
   ],
 };
 
